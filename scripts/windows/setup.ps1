@@ -6,6 +6,7 @@
 param([string]$Tv, [string]$Apk)
 . "$PSScriptRoot\common.ps1"
 
+Accept-Risk
 $t = Connect-Tv (Ask-TvIp $Tv)
 
 if (-not $Apk) {

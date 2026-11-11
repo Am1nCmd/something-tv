@@ -6,6 +6,7 @@
 # Usage: ./setup.sh [TV_IP] [path/to/SomethingTV.apk]
 . "$(dirname "$0")/common.sh"
 
+accept_risk
 connect_tv "$(ask_ip "$1")"
 
 APK="$2"

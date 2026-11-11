@@ -3,6 +3,12 @@
 Panduan ini untuk yang mengerjakan sendiri tanpa AI agent. Kalau punya AI agent,
 lihat [AGENTS.md](../AGENTS.md) — agent akan menuntun langkah yang sama.
 
+> [!WARNING]
+> **Risiko ditanggung sendiri.** Langkah-langkah di sini mengubah pengaturan TV kamu.
+> Proyek ini diberikan apa adanya tanpa jaminan; segala akibatnya sepenuhnya tanggung
+> jawab kamu. Cek dulu bagian **Kompatibilitas** di [README](../README.md#kompatibilitas)
+> untuk tahu apakah TV kamu sudah pernah dites.
+
 **Isi**
 1. [Kenali jenis TV kamu](#1-kenali-jenis-tv-kamu)
 2. [Nyalakan USB debugging di TV](#2-nyalakan-usb-debugging-di-tv)

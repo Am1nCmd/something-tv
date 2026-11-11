@@ -22,15 +22,51 @@ dengan RAM kecil. Ditambah skrip **debloat** yang aman untuk membuat TV lebih le
 - Ukuran APK sekitar 2 MB, memakai RAM jauh lebih sedikit dari layar utama Google TV.
 - **Mic Google Assistant tetap jalan.**
 
-## Sudah dites di
+> [!WARNING]
+> **Gunakan dengan risiko sendiri.** Proyek ini dibuat oleh penggemar dan dibagikan apa
+> adanya, tanpa jaminan apa pun. Mengaktifkan USB debugging, memasang aplikasi dari luar
+> Play Store, mengganti layar utama, dan debloat **mengubah pengaturan TV kamu**. Segala
+> risiko — termasuk TV bermasalah, fitur yang berhenti jalan, hilangnya garansi, atau
+> kerugian lain — **sepenuhnya ditanggung oleh kamu sendiri**, bukan oleh pembuat atau
+> kontributor proyek ini. Baca panduannya sampai selesai sebelum mulai, dan jangan
+> lanjut kalau ragu.
+
+## Kompatibilitas
+
+**Sudah dites**
 
 | TV | Sistem | Cara jadi Home | Debloat list |
 |---|---|---|---|
 | TCL BeyondTV2 (4K, 2 GB RAM) | Android TV 9 | Launcher bawaan dimatikan | [tcl-beyondtv2-androidtv9.txt](debloat-lists/tcl-beyondtv2-androidtv9.txt) |
 | Xiaomi MiTV-MOSR4 (HD, 1,4 GB RAM) | Google TV (Android 11) | Layanan *Home button* | [xiaomi-mosr4-googletv11.txt](debloat-lists/xiaomi-mosr4-googletv11.txt) |
 
-TV lain dengan Android TV 9 ke atas kemungkinan besar bisa. Debloat untuk merek lain
-perlu daftar sendiri (lihat [docs/DEBLOAT.md](docs/DEBLOAT.md)).
+**Kemungkinan bisa, belum dites**
+
+- TV lain dengan **Android TV 9 ke atas** atau **Google TV** yang memakai layar utama
+  bawaan Google (tulisan "Apps", atau tab "Beranda / Aplikasi").
+- Jalur **tanpa PC** di Android TV biasa (layanan *Home button* di Aksesibilitas).
+- **Google TV versi baru (Android 12–14):** sebagian update dikabarkan membatasi aplikasi
+  pengganti tombol Home. Kalau tombol Home tetap ke Google TV, laporkan di Issues.
+- Tombol **Input, Picture, Live TV** di merek selain TCL dan Xiaomi akan membuka menu
+  Setelan umum, bukan menu khusus merek.
+
+**Mungkin tidak lancar**
+
+- TV dengan **layar utama buatan merek sendiri** (misalnya Xiaomi PatchWall non-Google TV,
+  sebagian Sharp/Philips): tombol Home kemungkinan jalan, tapi saat TV baru menyala layar
+  merek itu yang muncul.
+
+**Tidak didukung**
+
+- **Android 8 ke bawah** (aplikasi tidak bisa dipasang).
+- TV yang **bukan Android**: Samsung (Tizen), LG (webOS), Fire TV, Roku, Vidaa.
+
+**Debloat** hanya untuk model yang ada di folder [`debloat-lists`](debloat-lists).
+Jangan memakai daftar TV lain: buat daftar sendiri (lihat [docs/DEBLOAT.md](docs/DEBLOAT.md))
+atau minta AI agent membuatkannya dengan aturan di [AGENTS.md](AGENTS.md).
+
+**Bantu tambah daftar ini:** setelah mencoba, buka **Issues** dan tulis merek, tipe,
+versi Android, cara yang dipakai, dan hasilnya (jalan / bermasalah).
 
 ## Cara pasang — pilih salah satu
 
@@ -109,5 +145,15 @@ safe, reversible **debloat** scripts.
 - **Undo:** `restore-launcher` for the Home screen, `restore` for debloat. Nothing is
   uninstalled by debloat; packages are only disabled.
 
-Tested on a TCL BeyondTV2 (Android TV 9) and a Xiaomi MiTV-MOSR4 (Google TV 11).
+**Compatibility:** tested on a TCL BeyondTV2 (Android TV 9) and a Xiaomi MiTV-MOSR4
+(Google TV 11). Other Android TV 9+ and Google TV sets with Google's stock home screen will
+likely work but are untested; TVs with a brand-made home screen may show it briefly at
+boot; Android 8 and older, Tizen, webOS, Fire TV and Roku are not supported. Please report
+results in Issues.
+
+**Use at your own risk.** This is a fan project provided as is, without any warranty.
+Enabling USB debugging, sideloading, replacing the home screen and debloating change your
+TV's settings; any resulting problem, loss of features or warranty, or other damage is
+entirely your own responsibility, not the authors' or contributors'.
+
 Not affiliated with Nothing. Code MIT, fonts OFL. See [NOTICE.md](NOTICE.md).

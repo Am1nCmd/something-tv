@@ -48,6 +48,14 @@ confirm() {
   case "$(echo "$a" | tr '[:upper:]' '[:lower:]')" in y|yes|ya) return 0 ;; *) return 1 ;; esac
 }
 
+accept_risk() {
+  echo
+  echo "Something TV is a fan project, provided as is, without any warranty."
+  echo "These steps change your TV's settings. You use it at your own risk."
+  echo "Proyek penggemar, tanpa jaminan. Risiko sepenuhnya ditanggung sendiri."
+  confirm "Continue / Lanjutkan?" || exit 0
+}
+
 is_google_tv() { [ -n "$(tv pm path com.google.android.apps.tv.launcherx)" ]; }
 
 # Package names from a list file: comments and blank lines removed.

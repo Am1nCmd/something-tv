@@ -16,6 +16,7 @@ function Resolve-List([string]$Name) {
     Write-Host "List not found: $Name" -ForegroundColor Red; exit 1
 }
 
+Accept-Risk
 $listPath = Resolve-List $List
 $t = Connect-Tv (Ask-TvIp $Tv)
 $protected = Get-Protected

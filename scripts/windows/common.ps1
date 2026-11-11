@@ -54,6 +54,14 @@ function Confirm([string]$Question) {
     return ((Read-Host "$Question [y/N]").Trim().ToLower() -in @("y", "yes", "ya"))
 }
 
+function Accept-Risk {
+    Write-Host ""
+    Write-Host "Something TV is a fan project, provided as is, without any warranty." -ForegroundColor Yellow
+    Write-Host "These steps change your TV's settings. You use it at your own risk." -ForegroundColor Yellow
+    Write-Host "Proyek penggemar, tanpa jaminan. Risiko sepenuhnya ditanggung sendiri." -ForegroundColor Yellow
+    if (-not (Confirm "Continue / Lanjutkan?")) { exit 0 }
+}
+
 function Is-GoogleTv([string]$Target) {
     return [bool](Shell $Target "pm path com.google.android.apps.tv.launcherx")
 }

@@ -5,6 +5,7 @@
 # Usage: ./debloat.sh [TV_IP] [list file]     Undo: ./restore.sh with the same list.
 . "$(dirname "$0")/common.sh"
 
+accept_risk
 LIST="$(resolve_list "$2")" || exit 1
 connect_tv "$(ask_ip "$1")"
 

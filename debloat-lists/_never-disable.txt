@@ -1,0 +1,47 @@
+# Packages the debloat scripts always refuse to turn off.
+# Disabling these can stop the TV from booting, break the remote, the Play Store,
+# settings, the keyboard or video playback. Add to this list, never remove from it.
+
+android
+com.android.systemui
+com.android.settings
+com.android.tv.settings
+com.android.providers.settings
+com.android.providers.tv
+com.android.providers.media
+com.android.providers.media.module
+com.android.providers.downloads
+com.android.shell
+com.android.bluetooth
+com.android.inputdevices
+com.android.externalstorage
+com.android.packageinstaller
+com.google.android.packageinstaller
+com.google.android.permissioncontroller
+com.android.networkstack.inprocess
+com.android.wifi.resources
+com.google.android.gms                  # Google Play Services
+com.google.android.gsf                  # Google services framework
+com.android.vending                     # Play Store
+com.google.android.webview
+com.google.android.inputmethod.latin    # on-screen keyboard
+com.google.android.tungsten.setupwraith # Google TV setup: disabling can bootloop
+com.google.android.tv.remote.service    # remote / phone remote
+com.google.android.apps.tv.launcherx    # Google TV launcher: voice search results live here
+com.google.android.ext.services
+com.somethingtv.launcher                # this launcher
+
+# TCL
+com.tcl.tv                              # TV inputs and antenna
+com.tcl.tvinput
+com.tcl.framework.custom
+com.tcl.keycustomfunctionservice        # remote keys
+com.tcl.tcl_bt_rcu_service              # Bluetooth remote
+com.tcl.inputmethod.international
+
+# Xiaomi / MediaTek
+mitv.service
+com.mi.bluetooth
+com.mitv.livetv                         # antenna TV and HDMI input picker
+com.mediatek.tv.service
+com.mediatek.tvinput

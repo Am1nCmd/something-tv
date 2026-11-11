@@ -1,0 +1,8 @@
+# Keep shell scripts runnable on macOS/Linux and batch files on Windows.
+*.sh   text eol=lf
+gradlew text eol=lf
+*.bat  text eol=crlf
+*.ps1  text eol=crlf
+*.png  binary
+*.ttf  binary
+*.jar  binary

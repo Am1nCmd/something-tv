@@ -1,0 +1,22 @@
+# Build output
+.gradle/
+.kotlin/
+build/
+*.apk
+*.aab
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Machine-specific
+local.properties
+
+# Signing: never commit keys or their passwords
+keystore.properties
+*.jks
+*.keystore
+
+# Design sources are not part of this repo
+*.ai

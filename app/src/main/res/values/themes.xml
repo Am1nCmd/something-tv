@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.SomethingTV" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#151515</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+</resources>

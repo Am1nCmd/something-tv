@@ -1,0 +1,32 @@
+# TCL BeyondTV2 (Android TV 9), tested.
+# Plain lines are turned off after one confirmation. Lines starting with "?" are
+# optional and asked one by one. Undo everything with restore.bat and this list.
+# The stock launcher is not here: setup.bat handles it.
+
+# TCL telemetry, ads and extras
+com.tcl.bi                              # TCL analytics
+com.tcl.tvweishi                        # TV guard / cleaner
+com.tcl.esticker                        # sticker ads
+com.tcl.showmode                        # shop demo mode
+com.tcl.messagebox                      # message box
+com.tcl.notereminder                    # reminder app
+com.tcl.usercenter                      # TCL account
+com.tcl.appmarket2                      # TCL app store
+com.tcl.waterfall.overseas              # TCL Channel
+com.tcl.copydatatotv                    # copy data to TV
+
+# Google extras
+com.google.android.tvrecommendations    # home recommendations
+com.google.android.leanbacklauncher.recommendations
+com.google.android.play.games
+com.google.android.videos               # Play Movies
+com.google.android.feedback
+com.google.android.tv.bugreportsender
+com.google.android.marvin.talkback      # screen reader (keep if anyone needs it)
+com.android.printspooler
+
+# Optional
+?com.tcl.MultiScreenInteraction_TV      # MagiConnect / T-Cast phone remote (~70 MB)
+?com.google.android.katniss             # Google Assistant: the remote's mic stops working
+?com.google.android.tv.assistant        # Assistant helper: same as above
+?com.tcl.versionUpdateApp               # TCL app auto-update (~35 MB)

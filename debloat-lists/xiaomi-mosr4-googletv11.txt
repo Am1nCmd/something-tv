@@ -1,0 +1,26 @@
+# Xiaomi MiTV-MOSR4 (Google TV, Android 11, 1.4 GB RAM), tested.
+# Plain lines are turned off after one confirmation. Lines starting with "?" are
+# optional and asked one by one. Undo everything with restore.bat and this list.
+# Antenna TV (com.mitv.livetv) and the Google TV launcher are never touched.
+
+# Xiaomi telemetry and ads
+com.miui.tv.analytics
+com.xiaomi.statistic
+com.xm.webcontent                       # web content / ads
+fusion.android.tv.demo                  # shop demo
+com.xiaomi.mitv.tvmanager               # TV Manager cleaner
+
+# Google extras
+com.google.android.play.games
+com.google.android.videos               # Play Movies
+com.google.android.feedback
+com.google.android.marvin.talkback      # screen reader (keep if anyone needs it)
+com.android.printspooler
+
+# Optional
+?com.mitv.tvhome.mitvplus               # Mi TV+ free internet channels
+?com.mitv.tvhome.michannel              # Mi Channel
+?com.mitv.tvhome.atv                    # "Mi Home" tab on Google TV (~70 MB)
+?com.xiaomi.mimusic2                    # Mi Music
+?com.mitv.gallery                       # Xiaomi Gallery (USB photos still open in Media Explorer)
+?com.xiaomi.mitv.updateservice          # Xiaomi update service: system updates stop being checked

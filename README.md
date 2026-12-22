@@ -6,16 +6,29 @@ dengan RAM kecil. Ditambah skrip **debloat** yang aman untuk membuat TV lebih le
 
 > *English summary at the bottom.*
 
+> **Fork [`Am1nCmd/something-tv`](https://github.com/Am1nCmd/something-tv):** pembaruan untuk
+> Xiaomi MiTV-MZTU0 (Google TV 14) — Sleep timer di launcher, Quick settings di ikon kanan
+> atas & tombol Settings di kanan bawah, izin media Android 14, ikon aplikasi tambahan,
+> dan tombol YouTube remote dipetakan ke SmartTube.
+
 <!-- Screenshots: docs/images/home.png etc. (diambil dari TV asli) -->
 
 ## Fitur
 
 - **Home** gaya Nothing: jam analog, tanggal dot-matrix, jadwal sholat, status Wi-Fi,
-  pintasan Input/HDMI, Sleep timer, dan deretan aplikasi favorit.
-- **Logo aplikasi monokrom** (Netflix, YouTube, Disney+, Vidio, dan lain-lain). Aplikasi
-  lain otomatis ditampilkan abu-abu supaya tetap serasi.
-- **All apps**, **Search**, **Quick settings** (volume, Wi-Fi, Bluetooth, input, gambar),
-  **Live TV guide**, **Media library** & **pemutar video/musik/foto**.
+  pintasan Input/HDMI, kartu Sleep timer dengan hitung mundur, dan deretan aplikasi favorit.
+- **Sleep timer** langsung dari launcher: pilih Off, 10–120 menit di layar Sleep timer
+  (juga tersedia di Quick settings dan Search). Di Xiaomi MiTV memakai layanan timer
+  bawaan TV; kartu menampilkan sisa waktu.
+- **Quick settings & Settings**: ikon gear di kanan atas membuka Quick settings; pill
+  kanan bawah **Settings** membuka Setelan bawaan TV.
+- **Logo aplikasi monokrom**: SmartTube/YouTube, Netflix, Spotify, Play Store, Disney+,
+  Vidio, Apple TV, WeTV, iQIYI, PatchWall, MiTV+, Viki, LocalSend, Live TV, dan lainnya.
+  Aplikasi lain otomatis memakai ikon monokrom lingkaran yang seragam.
+- **All apps**, **Search** (termasuk pintasan Sleep timer), **Quick settings** (volume,
+  Wi-Fi, Bluetooth, input, Cast, gambar, suara, hitung mundur Sleep timer), **Live TV
+  guide**, **Media library** & **pemutar video/musik/foto**.
+- **Tombol YouTube di remote Xiaomi** (`KEYCODE_BUTTON_3`) membuka SmartTube.
 - **Jadwal sholat offline** untuk 40 kota di Indonesia (metode Kemenag RI dan lainnya).
 - **Tahan OK** pada aplikasi: pin ke Home, pindah urutan, info aplikasi.
 - Tema gelap/terang, ikon monokrom/asli, screensaver jam.
@@ -39,14 +52,16 @@ dengan RAM kecil. Ditambah skrip **debloat** yang aman untuk membuat TV lebih le
 |---|---|---|---|
 | TCL BeyondTV2 (4K, 2 GB RAM) | Android TV 9 | Launcher bawaan dimatikan | [tcl-beyondtv2-androidtv9.txt](debloat-lists/tcl-beyondtv2-androidtv9.txt) |
 | Xiaomi MiTV-MOSR4 (HD, 1,4 GB RAM) | Google TV (Android 11) | Layanan *Home button* | [xiaomi-mosr4-googletv11.txt](debloat-lists/xiaomi-mosr4-googletv11.txt) |
+| Xiaomi MiTV-MZTU0 (Google TV 14) | Google TV (Android 14) | Layanan *Home button* | [xiaomi-mitv-mztu0-googletv14.txt](debloat-lists/xiaomi-mitv-mztu0-googletv14.txt) |
 
 **Kemungkinan bisa, belum dites**
 
 - TV lain dengan **Android TV 9 ke atas** atau **Google TV** yang memakai layar utama
   bawaan Google (tulisan "Apps", atau tab "Beranda / Aplikasi").
 - Jalur **tanpa PC** di Android TV biasa (layanan *Home button* di Aksesibilitas).
-- **Google TV versi baru (Android 12–14):** sebagian update dikabarkan membatasi aplikasi
-  pengganti tombol Home. Kalau tombol Home tetap ke Google TV, laporkan di Issues.
+- **Google TV versi baru (Android 12–14) di merek lain:** sebagian update dikabarkan
+  membatasi aplikasi pengganti tombol Home. Kalau tombol Home tetap ke Google TV, laporkan
+  di Issues. (MiTV-MZTU0 dengan Google TV 14 sudah dites di fork ini.)
 - Tombol **Input, Picture, Live TV** di merek selain TCL dan Xiaomi akan membuka menu
   Setelan umum, bukan menu khusus merek.
 
@@ -113,10 +128,13 @@ Tidak ada yang dihapus permanen: debloat hanya **menonaktifkan** aplikasi.
 
 - Debloat menolak paket di [debloat-lists/_never-disable.txt](debloat-lists/_never-disable.txt)
   (Play Services, Settings, remote, antena, dsb.).
-- Layanan aksesibilitas hanya mendengar tombol Home dan memantau kapan layar utama
-  bawaan muncul. **Tidak membaca isi layar**, tidak butuh internet, tidak mengirim data.
+- Layanan aksesibilitas hanya mendengar tombol Home dan tombol YouTube di remote Xiaomi
+  (`KEYCODE_BUTTON_3`, untuk membuka SmartTube), serta memantau kapan layar utama bawaan
+  muncul. **Tidak membaca isi layar**, tidak butuh internet, tidak mengirim data.
 - Izin yang diminta: jaringan (status Wi-Fi), Bluetooth (status saja), data panduan TV,
-  dan akses media (hanya saat membuka Media library).
+  dan akses media (video, audio, foto; Android 13+ memakai izin `READ_MEDIA_*`).
+- Sleep timer di Xiaomi memakai layanan timer bawaan sistem (`mitv.service`) hanya saat
+  kamu memilih waktu; tidak ada akses root dan tidak ada setelan lain yang diubah diam-diam.
 
 ## Build sendiri
 
@@ -145,11 +163,16 @@ safe, reversible **debloat** scripts.
 - **Undo:** `restore-launcher` for the Home screen, `restore` for debloat. Nothing is
   uninstalled by debloat; packages are only disabled.
 
-**Compatibility:** tested on a TCL BeyondTV2 (Android TV 9) and a Xiaomi MiTV-MOSR4
-(Google TV 11). Other Android TV 9+ and Google TV sets with Google's stock home screen will
+**Compatibility:** tested on a TCL BeyondTV2 (Android TV 9), a Xiaomi MiTV-MOSR4
+(Google TV 11) and a Xiaomi MiTV-MZTU0 (Google TV 14). Other Android TV 9+ and Google TV sets with Google's stock home screen will
 likely work but are untested; TVs with a brand-made home screen may show it briefly at
 boot; Android 8 and older, Tizen, webOS, Fire TV and Roku are not supported. Please report
 results in Issues.
+
+**Fork notes:** this fork adds the MiTV-MZTU0/Google TV 14 updates: in-launcher Sleep
+timer (using Xiaomi's native timer service on MiTV), top-right Quick settings and a
+bottom-right Settings pill, expanded monochrome app marks, Android 14 media permissions,
+and remote YouTube-button → SmartTube mapping.
 
 **Use at your own risk.** This is a fan project provided as is, without any warranty.
 Enabling USB debugging, sideloading, replacing the home screen and debloating change your

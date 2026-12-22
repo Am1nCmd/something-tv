@@ -181,12 +181,16 @@ fun AppGlyph(app: TvApp, cx: Number, cy: Number, box: Number, tint: Color, origi
     if (mark != null && !original) {
         DIcon(mark, cx, cy, b, tint)
     } else {
-        val s = b * 0.55f
+        // Standard fallback for any app without a bundled mark: a circular monochrome icon of a
+        // consistent size, so square/mixed app icons never look off-centre or boxy.
+        val fallback = mark == null && !original
+        val s = b * if (fallback) 0.62f else 0.55f
         Image(
             app.icon,
             contentDescription = null,
             colorFilter = if (original) null else greyscale,
-            modifier = Modifier.at(cx.toFloat() - s / 2, cy.toFloat() - s / 2, s, s),
+            modifier = Modifier.at(cx.toFloat() - s / 2, cy.toFloat() - s / 2, s, s)
+                .then(if (fallback) Modifier.clip(CircleShape) else Modifier),
         )
     }
 }

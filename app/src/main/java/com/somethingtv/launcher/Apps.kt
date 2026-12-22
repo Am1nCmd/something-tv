@@ -25,31 +25,39 @@ enum class AppKind(val label: String) { VIDEO("Streaming"), MUSIC("Music"), UTIL
 private const val ICON_PX = 96
 
 // Artboard 23 order is also the default Home order.
+// Order tuned for MiTV-MZTU0: SmartTube (YouTube mark), Netflix, Spotify, Play Store first.
 private val MARKS: List<Pair<Int, List<String>>> = listOf(
+    R.drawable.app_youtube to listOf("org.smarttube.stable", "org.smarttube.beta", "com.google.android.youtube.tv", "com.google.android.youtube"),
     R.drawable.app_netflix to listOf("com.netflix.ninja", "com.netflix.mediaclient"),
-    R.drawable.app_youtube to listOf("com.google.android.youtube.tv", "com.google.android.youtube"),
-    R.drawable.app_disney to listOf("com.disney.disneyplus"),
-    R.drawable.app_prime to listOf("com.amazon.amazonvideo.livingroom", "com.amazon.avod.thirdpartyclient"),
-    R.drawable.app_vidio to listOf("com.vidio.android.tv", "com.vidio.android"),
-    R.drawable.app_vision to listOf("com.zte.iptvclient.android.idmnc", "com.mncnow.visionplus"),
     R.drawable.app_spotify to listOf("com.spotify.tv.android", "com.spotify.music"),
+    R.drawable.app_googleplay to listOf("com.android.vending"),
+    R.drawable.app_disney to listOf("com.disney.disneyplus"),
+    R.drawable.app_vidio to listOf("com.vidio.android.tv", "com.vidio.android"),
+    R.drawable.app_appletv to listOf("com.apple.atve.androidtv.appletv"),
+    R.drawable.app_wetv to listOf("com.tencent.qqlivei18n"),
+    R.drawable.app_viu to listOf("com.vuclip.viu.tv", "com.vuclip.viu"),
+    R.drawable.app_iqiyi to listOf("com.iqiyi.i18n.tv", "com.iqiyi.i18n"),
+    R.drawable.app_patchwall to listOf("com.mitv.tvhome.atv"),
+    R.drawable.app_xiaomitvplus to listOf("com.mitv.tvhome.mitvplus"),
+    R.drawable.app_viki to listOf("com.viki.android"),
+    R.drawable.app_localsend to listOf("org.localsend.localsend_app"),
+    R.drawable.ic_tv to listOf("com.mitv.livetv"),
+    R.drawable.app_prime to listOf("com.amazon.amazonvideo.livingroom", "com.amazon.avod.thirdpartyclient"),
+    R.drawable.app_vision to listOf("com.zte.iptvclient.android.idmnc", "com.mncnow.visionplus"),
     R.drawable.app_vlc to listOf("org.videolan.vlc"),
     R.drawable.app_plex to listOf("com.plexapp.android"),
     R.drawable.app_kodi to listOf("org.xbmc.kodi"),
     R.drawable.app_max to listOf("com.wbd.stream", "com.hbo.hbonow"),
-    R.drawable.app_appletv to listOf("com.apple.atve.androidtv.appletv"),
     R.drawable.app_crunchyroll to listOf("com.crunchyroll.crunchyroid"),
-    R.drawable.app_wetv to listOf("com.tencent.qqlivei18n"),
-    R.drawable.app_viu to listOf("com.vuclip.viu"),
     R.drawable.app_ytmusic to listOf("com.google.android.youtube.tvmusic"),
-    R.drawable.app_googleplay to listOf("com.android.vending"),
-    R.drawable.app_files to listOf("com.google.android.apps.nbu.files", "com.estrongs.android.pop", "com.alphainventor.filemanager"),
+    R.drawable.app_files to listOf("com.google.android.apps.nbu.files", "com.estrongs.android.pop", "com.alphainventor.filemanager", "com.xiaomi.mitv.mediaexplorer"),
 )
 private val MARK_BY_PACKAGE: Map<String, Int> = MARKS.flatMap { (res, pkgs) -> pkgs.map { it to res } }.toMap()
 private val VIDEO_MARKS = setOf(
     R.drawable.app_netflix, R.drawable.app_youtube, R.drawable.app_disney, R.drawable.app_prime, R.drawable.app_vidio,
     R.drawable.app_vision, R.drawable.app_vlc, R.drawable.app_plex, R.drawable.app_kodi, R.drawable.app_max,
-    R.drawable.app_appletv, R.drawable.app_crunchyroll, R.drawable.app_wetv, R.drawable.app_viu,
+    R.drawable.app_appletv, R.drawable.app_crunchyroll, R.drawable.app_wetv, R.drawable.app_viu, R.drawable.app_iqiyi,
+    R.drawable.app_xiaomitvplus, R.drawable.app_viki, R.drawable.ic_tv,
 )
 private val MUSIC_MARKS = setOf(R.drawable.app_spotify, R.drawable.app_ytmusic)
 private val MARK_RANK: Map<Int, Int> = MARKS.withIndex().associate { (i, m) -> m.first to i }

@@ -23,6 +23,7 @@ import com.somethingtv.launcher.ui.PlayerScreen
 import com.somethingtv.launcher.ui.PrayerScreen
 import com.somethingtv.launcher.ui.QuickSettingsScreen
 import com.somethingtv.launcher.ui.SearchScreen
+import com.somethingtv.launcher.ui.SleepTimerScreen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -37,6 +38,7 @@ sealed interface Screen {
     data object Customize : Screen
     data object Search : Screen
     data object QuickSettings : Screen
+    data class SleepTimer(val back: Screen) : Screen
     data object LiveTv : Screen
     data object MediaLibrary : Screen
     data class Player(val index: Int) : Screen
@@ -50,6 +52,7 @@ private fun Screen.parent(): Screen? = when (this) {
     is Screen.Prayer -> back
     is Screen.CityPicker -> back
     is Screen.MethodPicker -> back
+    is Screen.SleepTimer -> back
 }
 
 class MainActivity : ComponentActivity() {
@@ -78,18 +81,20 @@ class MainActivity : ComponentActivity() {
                             customize = { screen = Screen.Customize },
                             search = { screen = Screen.Search },
                             quickSettings = { screen = Screen.QuickSettings },
+                            sleepTimer = { screen = Screen.SleepTimer(Screen.Home) },
                             liveTv = { openLiveTv() },
                             media = { screen = Screen.MediaLibrary },
                         ),
                     )
-                    Screen.Search -> SearchScreen(state)
+                    Screen.Search -> SearchScreen(state) { screen = Screen.SleepTimer(Screen.Search) }
                     Screen.LiveTv -> LiveTvScreen(state)
                     Screen.MediaLibrary -> MediaLibraryScreen(state) { list, i ->
                         state.playlist = list
                         screen = Screen.Player(i)
                     }
                     is Screen.Player -> PlayerScreen(state.playlist, s.index)
-                    Screen.QuickSettings -> QuickSettingsScreen()
+                    Screen.QuickSettings -> QuickSettingsScreen { screen = Screen.SleepTimer(Screen.QuickSettings) }
+                    is Screen.SleepTimer -> SleepTimerScreen { screen = s.back }
                     Screen.AllApps -> AllAppsScreen(state) { screen = Screen.AppOptions(it, Screen.AllApps) }
                     is Screen.AppOptions -> AppOptionsScreen(
                         state, s.pkg,

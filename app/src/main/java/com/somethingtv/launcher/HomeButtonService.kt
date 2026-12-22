@@ -4,6 +4,7 @@ import android.accessibilityservice.AccessibilityService
 import android.content.ComponentName
 import android.content.Intent
 import android.os.SystemClock
+import android.util.Log
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
 
@@ -17,9 +18,20 @@ class HomeButtonService : AccessibilityService() {
     private var lastLaunch = 0L
 
     override fun onKeyEvent(event: KeyEvent): Boolean {
-        if (event.keyCode != KeyEvent.KEYCODE_HOME) return false
-        if (event.action == KeyEvent.ACTION_UP) openSomethingHome()
-        return true
+        // Xiaomi remote's YouTube button sends KEYCODE_BUTTON_3 (scanCode 425 on the remote);
+        // previously handled by the disabled Google TV launcherx receiver. Map it to SmartTube.
+        if (event.keyCode == KeyEvent.KEYCODE_BUTTON_3) {
+            if (event.action == KeyEvent.ACTION_UP) {
+                val opened = launchApp(this, "org.smarttube.stable")
+                Log.i("SomethingTVKeys", "YouTube remote button -> SmartTube opened=$opened")
+            }
+            return true
+        }
+        if (event.keyCode == KeyEvent.KEYCODE_HOME) {
+            if (event.action == KeyEvent.ACTION_UP) openSomethingHome()
+            return true
+        }
+        return false
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent) {

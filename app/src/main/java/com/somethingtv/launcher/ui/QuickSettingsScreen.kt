@@ -30,6 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import com.somethingtv.launcher.R
 import com.somethingtv.launcher.TvActions
 import com.somethingtv.launcher.isOnline
+import com.somethingtv.launcher.sleepTimerText
 import kotlinx.coroutines.delay
 
 private class TileInfo(val icon: Int, val title: String, val value: String, val onClick: () -> Unit)
@@ -42,13 +43,14 @@ private fun castReady(context: Context): Boolean =
 
 // Artboard 06 (Quick settings): 420 x 202 tiles on a 448 / 234 grid, then volume and "All settings".
 @Composable
-fun QuickSettingsScreen() {
+fun QuickSettingsScreen(onSleepTimer: () -> Unit) {
     val context = LocalContext.current
     val audio = remember { context.getSystemService(AudioManager::class.java) }
     val max = remember { audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1) }
     var volume by remember { mutableIntStateOf(audio.getStreamVolume(AudioManager.STREAM_MUSIC)) }
     var online by remember { mutableStateOf(isOnline(context)) }
     var bluetooth by remember { mutableStateOf(bluetoothOn()) }
+    var sleepLeft by remember { mutableIntStateOf(TvActions.sleepTimerRemaining(context)) }
     // The remote's own volume keys change the level too, so keep re-reading it.
     LaunchedEffect(Unit) {
         while (true) {
@@ -56,6 +58,7 @@ fun QuickSettingsScreen() {
             volume = audio.getStreamVolume(AudioManager.STREAM_MUSIC)
             online = isOnline(context)
             bluetooth = bluetoothOn()
+            sleepLeft = TvActions.sleepTimerRemaining(context)
         }
     }
     val first = remember { FocusRequester() }
@@ -69,8 +72,7 @@ fun QuickSettingsScreen() {
         TileInfo(R.drawable.ic_cast, "Cast", if (castReady(context)) "Ready" else "Off") { TvActions.page(context, "android.settings.CAST_SETTINGS") },
         TileInfo(R.drawable.ic_image, "Picture", "TV menu") { TvActions.tvMenu(context) },
         TileInfo(R.drawable.ic_volume, "Sound", "Settings") { TvActions.page(context, Settings.ACTION_SOUND_SETTINGS) },
-        TileInfo(R.drawable.ic_moon, "Sleep timer", "TV menu") { TvActions.tvMenu(context) },
-        TileInfo(R.drawable.ic_power, "Power", "Screen saver") { TvActions.dreamNow(context) },
+        TileInfo(R.drawable.ic_moon, "Sleep timer", if (sleepLeft > 0) sleepTimerText(sleepLeft) else "Off") { onSleepTimer() },
     )
 
     ScreenFrame("QUICK SETTINGS", "The controls you reach for most.") {

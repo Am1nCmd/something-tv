@@ -2,6 +2,7 @@ package com.somethingtv.launcher.ui
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -70,10 +71,19 @@ fun MountainArt(modifier: Modifier) {
 fun MediaLibraryScreen(state: LauncherState, onOpen: (List<MediaItem>, Int) -> Unit) {
     val c = LocalColors.current
     val context = LocalContext.current
-    fun granted() = ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
+    val needsMedia = Build.VERSION.SDK_INT >= 33
+    val perms = if (needsMedia) arrayOf(
+        Manifest.permission.READ_MEDIA_VIDEO,
+        Manifest.permission.READ_MEDIA_AUDIO,
+        Manifest.permission.READ_MEDIA_IMAGES,
+    ) else arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
+    fun granted(): Boolean =
+        perms.all { ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED }
     var allowed by remember { mutableStateOf(granted()) }
-    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed = it }
-    LaunchedEffect(Unit) { if (!allowed) ask.launch(Manifest.permission.READ_EXTERNAL_STORAGE) }
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
+        allowed = perms.all { result[it] == true }
+    }
+    LaunchedEffect(Unit) { if (!allowed) ask.launch(perms) }
     val media by produceState<List<MediaItem>?>(null, allowed) {
         value = if (allowed) withContext(Dispatchers.IO) { loadMedia(context) } else emptyList()
     }
@@ -100,7 +110,7 @@ fun MediaLibraryScreen(state: LauncherState, onOpen: (List<MediaItem>, Int) -> U
             !allowed -> {
                 DText("Allow access to your files to see videos, photos and music.", 80, 470, 30, c.paper, weight = FontWeight.Medium)
                 SettingRow(80, 520, 850, R.drawable.ic_lock, "Allow access", modifier = Modifier.focusRequester(first)) {
-                    ask.launch(Manifest.permission.READ_EXTERNAL_STORAGE)
+                    ask.launch(perms)
                 }
             }
             media != null && items.isEmpty() -> {

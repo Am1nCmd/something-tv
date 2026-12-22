@@ -44,32 +44,30 @@ private sealed interface Hit {
     data class Menu(override val label: String, val icon: Int, val open: (Context) -> Unit) : Hit
 }
 
-private val MENUS = listOf(
-    Hit.Menu("Wi-Fi & network", R.drawable.ic_wifi) { TvActions.network(it) },
-    Hit.Menu("Bluetooth & remotes", R.drawable.ic_bluetooth) { TvActions.page(it, Settings.ACTION_BLUETOOTH_SETTINGS) },
-    Hit.Menu("Inputs / HDMI", R.drawable.ic_input) { TvActions.inputs(it) },
-    Hit.Menu("Picture", R.drawable.ic_image) { TvActions.tvMenu(it) },
-    Hit.Menu("Sound", R.drawable.ic_volume) { TvActions.page(it, Settings.ACTION_SOUND_SETTINGS) },
-    Hit.Menu("Sleep timer", R.drawable.ic_moon) { TvActions.tvMenu(it) },
-    Hit.Menu("Screen saver", R.drawable.ic_clock) { TvActions.screensaver(it) },
-    Hit.Menu("Date & time", R.drawable.ic_clock) { TvActions.page(it, Settings.ACTION_DATE_SETTINGS) },
-    Hit.Menu("Apps", R.drawable.ic_apps) { TvActions.page(it, Settings.ACTION_APPLICATION_SETTINGS) },
-    Hit.Menu("Storage", R.drawable.ic_storage) { TvActions.page(it, Settings.ACTION_INTERNAL_STORAGE_SETTINGS) },
-    Hit.Menu("About this TV", R.drawable.ic_info) { TvActions.page(it, Settings.ACTION_DEVICE_INFO_SETTINGS) },
-    Hit.Menu("All settings", R.drawable.ic_settings) { TvActions.settings(it) },
-)
-
 private val KEYS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-_@".toList()
 
 // Artboard 04 (Search).
 @Composable
-fun SearchScreen(state: LauncherState) {
+fun SearchScreen(state: LauncherState, onSleepTimer: () -> Unit) {
     val c = LocalColors.current
     val context = LocalContext.current
     var query by rememberSaveable { mutableStateOf("") }
     val q = query.trim().lowercase()
+    val menus = listOf(
+        Hit.Menu("Wi-Fi & network", R.drawable.ic_wifi) { TvActions.network(it) },
+        Hit.Menu("Bluetooth & remotes", R.drawable.ic_bluetooth) { TvActions.page(it, Settings.ACTION_BLUETOOTH_SETTINGS) },
+        Hit.Menu("Inputs / HDMI", R.drawable.ic_input) { TvActions.inputs(it) },
+        Hit.Menu("Picture", R.drawable.ic_image) { TvActions.tvMenu(it) },
+        Hit.Menu("Sound", R.drawable.ic_volume) { TvActions.page(it, Settings.ACTION_SOUND_SETTINGS) },
+        Hit.Menu("Sleep timer", R.drawable.ic_moon) { _ -> onSleepTimer() },
+        Hit.Menu("Date & time", R.drawable.ic_clock) { TvActions.page(it, Settings.ACTION_DATE_SETTINGS) },
+        Hit.Menu("Apps", R.drawable.ic_apps) { TvActions.page(it, Settings.ACTION_APPLICATION_SETTINGS) },
+        Hit.Menu("Storage", R.drawable.ic_storage) { TvActions.page(it, Settings.ACTION_INTERNAL_STORAGE_SETTINGS) },
+        Hit.Menu("About this TV", R.drawable.ic_info) { TvActions.page(it, Settings.ACTION_DEVICE_INFO_SETTINGS) },
+        Hit.Menu("All settings", R.drawable.ic_settings) { TvActions.settings(it) },
+    )
     val hits: List<Hit> = if (q.isEmpty()) emptyList() else
-        state.apps.filter { q in it.label.lowercase() }.map { Hit.App(it) } + MENUS.filter { q in it.label.lowercase() }
+        state.apps.filter { q in it.label.lowercase() }.map { Hit.App(it) } + menus.filter { q in it.label.lowercase() }
     val open = { hit: Hit ->
         when (hit) {
             is Hit.App -> launchApp(context, hit.app.packageName)

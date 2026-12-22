@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -49,6 +50,7 @@ import com.somethingtv.launcher.R
 import com.somethingtv.launcher.TvActions
 import com.somethingtv.launcher.TvApp
 import com.somethingtv.launcher.isOnline
+import com.somethingtv.launcher.sleepTimerText
 import com.somethingtv.launcher.Widget
 import com.somethingtv.launcher.launchApp
 import com.somethingtv.launcher.nextPrayer
@@ -70,6 +72,7 @@ class HomeNav(
     val customize: () -> Unit,
     val search: () -> Unit,
     val quickSettings: () -> Unit,
+    val sleepTimer: () -> Unit,
     val liveTv: () -> Unit,
     val media: () -> Unit,
 )
@@ -80,6 +83,7 @@ fun HomeScreen(state: LauncherState, nav: HomeNav) {
     val c = LocalColors.current
     val context = LocalContext.current
     val now = rememberNow()
+    val sleepLeft = TvActions.sleepTimerRemaining(context)
     val online by produceState(isOnline(context)) {
         while (true) {
             delay(5_000)
@@ -103,7 +107,7 @@ fun HomeScreen(state: LauncherState, nav: HomeNav) {
             if (state.widget(Widget.PRAYER)) PrayerCard(state, now, nav.prayer)
             if (state.widget(Widget.INPUT)) InputCard { TvActions.inputs(context) }
             if (state.widget(Widget.WIFI)) NetworkCard(online) { TvActions.network(context) }
-            if (state.widget(Widget.SLEEP)) SleepCard { TvActions.tvMenu(context) }
+            if (state.widget(Widget.SLEEP)) SleepCard(sleepLeft) { nav.sleepTimer() }
 
             DText("YOUR APPS", 80, 615, 29, c.paper, font = Doto)
             DText(
@@ -112,10 +116,9 @@ fun HomeScreen(state: LauncherState, nav: HomeNav) {
             )
             AppRow(state, apps, focusTarget, nav)
 
-            ActionPill(80, 500, "Live TV", R.drawable.ic_tv, 46, nav.liveTv)
-            ActionPill(604, 500, "Media library", R.drawable.ic_folder, 46, nav.media)
-            ActionPill(1142, 310, "Customize", R.drawable.ic_sliders, 60, nav.customize)
-            ActionPill(1476, 364, "Quick settings", R.drawable.ic_settings, 46, nav.quickSettings)
+            ActionPill(80, 560, "Media library", R.drawable.ic_folder, 46, nav.media)
+            ActionPill(680, 560, "Customize", R.drawable.ic_sliders, 60, nav.customize)
+            ActionPill(1280, 560, "Settings", R.drawable.ic_settings, 46) { TvActions.settings(context) }
 
             Footer()
         }
@@ -127,7 +130,6 @@ fun HomeScreen(state: LauncherState, nav: HomeNav) {
 private fun TopBar(nav: HomeNav) {
     val c = LocalColors.current
     val d = LocalDesign.current
-    val context = LocalContext.current
     DText("SOMETHING (TV)", 80, 83, 30, c.paper, font = Doto)
 
     // Tab labels sit at their artboard x; the pill grows 30u around the label.
@@ -169,9 +171,8 @@ private fun TopBar(nav: HomeNav) {
     }
 
     val icons = listOf<Triple<Int, Int, () -> Unit>>(
-        Triple(1534, R.drawable.ic_search, nav.search),
-        Triple(1615, R.drawable.ic_input, { TvActions.inputs(context) }),
-        Triple(1697, R.drawable.ic_settings, { TvActions.settings(context) }),
+        Triple(1615, R.drawable.ic_search, nav.search),
+        Triple(1697, R.drawable.ic_settings, nav.quickSettings),
     )
     for ((cx, icon, onClick) in icons) {
         Focusable(Modifier.at(cx - 32, 39, 64, 64), onClick = onClick) { focused ->
@@ -280,7 +281,7 @@ private fun NetworkCard(online: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-private fun SleepCard(onClick: () -> Unit) {
+private fun SleepCard(remaining: Int, onClick: () -> Unit) {
     val c = LocalColors.current
     val d = LocalDesign.current
     Focusable(Modifier.at(1644, 374, 196, 170), onClick = onClick) { focused ->
@@ -288,7 +289,7 @@ private fun SleepCard(onClick: () -> Unit) {
     }
     DIcon(R.drawable.ic_moon, 1742, 417, 60, c.paper)
     DText("Sleep timer", 1742, 479, 22, c.paper, weight = FontWeight.Medium, anchor = Anchor.Center)
-    DText("SET", 1740, 517, 25, c.paper, font = Doto, anchor = Anchor.Center)
+    DText(sleepTimerText(remaining), 1740, 517, 25, c.paper, font = Doto, anchor = Anchor.Center)
 }
 
 @Composable
@@ -359,7 +360,8 @@ private fun AppItem(
     var focused by remember { mutableStateOf(false) }
     val disc = if (paperDisc) 114 else 122
     // One focus target whose shape changes; swapping nodes would drop remote focus.
-    Box(Modifier.widthIn(min = if (focused) d.dp(304) else d.dp(188)).height(d.dp(190))) {
+    // Fixed widths: a wider focused pill (long label) would push the row past 1920 and make the LazyRow scroll.
+    Box(Modifier.width(d.dp(if (focused) 304 else 188)).height(d.dp(190))) {
         Box(
             modifier
                 .onFocusChanged { focused = it.isFocused }
@@ -370,7 +372,7 @@ private fun AppItem(
                     top = d.dp(if (focused) 8 else 8 + (122 - disc) / 2),
                     end = d.dp(if (focused) 8 else 0),
                 )
-                .widthIn(min = d.dp(if (focused) 288 else disc))
+                .width(d.dp(if (focused) 288 else disc))
                 .height(d.dp(if (focused) 122 else disc))
                 .focusRing(focused)
                 .clip(CircleShape)
@@ -383,9 +385,11 @@ private fun AppItem(
                     style = TextStyle(fontFamily = Grotesk, fontWeight = FontWeight.Medium, fontSize = d.sp(30), color = c.paper),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(start = d.dp(124), end = d.dp(40)).widthIn(max = d.dp(400)),
+                    modifier = Modifier.padding(start = d.dp(104), end = d.dp(12)).widthIn(max = d.dp(400)),
                 )
-                glyph(true, 60, 61)
+                // Full-size wrapper so the glyph's design coordinates are measured from the pill's top-left,
+                // not from Box's CenterStart alignment (which pushed fallback icons and All apps down).
+                Box(Modifier.matchParentSize()) { glyph(true, 60, 61) }
             } else {
                 Box(Modifier.size(d.dp(disc))) { glyph(false, disc / 2, disc / 2) }
             }

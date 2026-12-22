@@ -1,0 +1,23 @@
+# Xiaomi MiTV-MZTU0 (river), Google TV 14 / Android 14 (SDK 34), 1.8 GB RAM.
+# Drafted & applied on the owner's unit 2026-12-22. Not in the repo's official tested list yet.
+# Plain lines: applied after the owner picked them. Lines starting with "?" were also approved by
+# the owner for this unit. Undo with restore.sh and this list.
+# Kept enabled: Play Store/GMS, launcherx is disabled already by an earlier mod (not this list),
+# input/antenna apps (com.mitv.livetv), remote/Bluetooth, MediaTek TV services, mitv.service.
+
+# Group A: system / Google leftovers (no user-facing feature lost)
+com.google.android.onetimeinitializer
+com.android.backupconfirm
+com.android.sharedstoragebackup
+com.android.wallpaperbackup
+com.android.printspooler
+com.android.federatedcompute.services
+com.android.ondevicepersonalization.services
+com.android.health.connect.backuprestore
+com.android.healthconnect.controller
+
+# Group B: unused bundled apps / streaming (owner approved)
+?com.xiaomi.mitv.mediaexplorer          # Media Explorer: USB media browser by Xiaomi stops
+?com.xiaomi.mitv.smartshare             # Mi Share: phone-to-TV file transfer stops
+?com.google.android.youtube.tv          # YouTube app (owner does not use it)
+?com.amazon.amazonvideo.livingroom      # Amazon Prime Video app (owner does not use it)

@@ -39,7 +39,55 @@ object TvActions {
 
     /** A settings page by its Settings action, falling back to the main settings screen. */
     fun page(c: Context, action: String) = startSafely(c, Intent(action)) || settings(c)
+
+    /**
+     * Xiaomi's system TvService (uid system) exposes a binder call that writes Global settings.
+     * It sets power_sleep_timer (milliseconds), and the TV's power service counts down in
+     * REMIND_TIME (seconds), turning the TV off at zero. Same value Xiaomi's SleepTimerFragment sets.
+     */
+    fun setSleepTimer(c: Context, minutes: Int): Boolean {
+        val app = c.applicationContext
+        val intent = Intent().setComponent(ComponentName("mitv.service", "mitv.service.TvServer"))
+        val connection = object : android.content.ServiceConnection {
+            override fun onServiceConnected(name: ComponentName?, service: android.os.IBinder?) {
+                if (service == null) {
+                    runCatching { app.unbindService(this) }
+                    return
+                }
+                var data: android.os.Parcel? = null
+                var reply: android.os.Parcel? = null
+                try {
+                    data = android.os.Parcel.obtain()
+                    reply = android.os.Parcel.obtain()
+                    data.writeInterfaceToken("mitv.internal.ITvService")
+                    data.writeString("power_sleep_timer")
+                    data.writeInt(minutes * 60_000)
+                    service.transact(6, data, reply, 0)
+                    reply.readException()
+                    val ok = reply.readInt() != 0
+                    android.util.Log.i("SomethingTV", "setSleepTimer($minutes) -> $ok")
+                } catch (t: Throwable) {
+                    android.util.Log.w("SomethingTV", "setSleepTimer($minutes) failed", t)
+                } finally {
+                    reply?.recycle()
+                    data?.recycle()
+                    runCatching { app.unbindService(this) }
+                }
+            }
+
+            override fun onServiceDisconnected(name: ComponentName?) {}
+        }
+        return runCatching { app.bindService(intent, connection, Context.BIND_AUTO_CREATE) }.getOrDefault(false)
+    }
+
+    /** Seconds left on the TV's running sleep timer, kept current by its power service. */
+    fun sleepTimerRemaining(c: Context): Int = runCatching {
+        Settings.Global.getInt(c.contentResolver, "REMIND_TIME", 0)
+    }.getOrDefault(0)
 }
+
+fun sleepTimerText(seconds: Int): String =
+    if (seconds > 0) String.format(java.util.Locale.US, "%d:%02d", seconds / 60, seconds % 60) else "Off"
 
 fun isOnline(context: Context): Boolean {
     val cm = context.getSystemService(ConnectivityManager::class.java)
